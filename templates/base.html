@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap HTML Template</title>
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet" ></link>
+    <style>
+        /* CSS to make the label and input box display side-by-side */
+        .form-group {
+            /* Establishes a flexible container for label and input */
+            display: flex;
+            /* Aligns items vertically in the center */
+            align-items: center;
+            /* Adds some space below each group */
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            /* Ensure the label takes a fixed width for consistent alignment */
+            width: 50px;
+            /* Add space between the label and the input field */
+            margin-right: 10px;
+            /* Make the text bold for emphasis */
+            font-weight: bold;
+        }
+    </style>
+    </head>
+<body style="background: offwhite; margin: 10%">
+
+    {% for msg in get_flashed_messages() %}
+      <p style="padding: 10px, border-rounded: 1">{{msg}}</p>
+    {% endfor %}
+
+    <h1 style="margin-bottom: 50px" >Solve the following equation:</h1>
+
+    <div class="equations" style="margin-bottom: 40px; font-size: 20px">
+    {% for i in equa %}
+    <p>{{i[0]}}x + {{i[1]}}y = {{i[2]}}</p>
+    {% endfor %}
+    </div>
+
+    <form action="/validate" method="post" onsubmit="return allow_submit()">
+
+        <div class="form-group">
+            <label for="xValue">X:</label>
+            <input
+                type="number"
+                id="xValue"
+                name="xValue"
+                required
+                step="1"
+                placeholder="Enter integer X">
+        </div>
+
+        <div class="form-group">
+            <label for="yValue">Y:</label>
+            <input
+                type="number"
+                id="yValue"
+                name="yValue"
+                required
+                step="1"
+                placeholder="Enter integer Y"
+            >
+        </div>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <script type="text/javascript">
+    // This flag will start as TRUE because we want to assume the user
+    // should be prompted unless they specifically use our form submit button.
+    var confirmExit = true;
+
+    window.addEventListener('beforeunload', function (event) {
+        if (confirmExit) {
+            // This displays the browser's generic "Are you sure you want to leave?" message.
+            event.preventDefault();
+            event.returnValue = '';
+        }
+        // If 'confirmExit' is false (set by the submit handler),
+        // the function returns undefined, and the page unloads normally.
+    });
+
+    // Function called by the form's onsubmit event
+    function allow_submit() {
+        // Set the flag to FALSE immediately before the form submits
+        confirmExit = false;
+        // The form submission will now proceed without a prompt
+        return true;
+    }
+</script>
+
+    </body>
+</html>
